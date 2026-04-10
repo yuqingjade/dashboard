@@ -1,0 +1,4 @@
+# file: /Users/laingockhanh/Documents/UBS/src/ingestion/price_feed.py
+# hypothesis_version: 6.151.11
+
+[180, '%Y%m%d', '.', '1072.HK', '601012.SH', '_', 'close', 'daily', 'data/prices', 'date', 'high', 'imputed', 'low', 'nan', 'open', 'volume', '开盘', '成交量', '收盘', '日期', '最低', '最高']

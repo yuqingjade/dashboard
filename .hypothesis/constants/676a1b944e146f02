@@ -1,0 +1,4 @@
+# file: /Users/laingockhanh/Documents/UBS/src/rendering/renderer.py
+# hypothesis_version: 6.151.11
+
+[0.08, 0.12, 1.02, 1.5, 100, 300, 400, '#1f77b4', '#2c3e50', '#636efa', '#f5f5f5', '#ff7f0e', '#ffffff', '% of Articles', '1072.HK', '601012.SH', 'Competition', 'Earnings', 'Insufficient Data', 'Lag', 'Lag 0 (same week)', 'Lag 1 (1-week lead)', 'Lag 2 (2-week lead)', 'Macro', 'Mean Sentiment Score', 'N/A', 'Orders/Backlog', 'Policy', 'Theme', 'Ticker', 'W-SUN', 'Week', 'autorange', 'center', 'close', 'color', 'dash', 'date', 'dot', 'font', 'grey', 'group', 'h', 'lag_weeks', 'lightgrey', 'line', 'lines+markers', 'mean_sentiment', 'nan', 'paper', 'pearson_r', 'returns', 'reversed', 'sentiment', 'showarrow', 'size', 'text', 'textangle', 'ticker', 'type', 'week_start', 'weekly_return', 'white', 'width', 'x', 'x unified', 'x0', 'x1', 'xref', 'y', 'y0', 'y1', 'yref']

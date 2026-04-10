@@ -1,0 +1,4 @@
+# file: /Users/laingockhanh/Documents/UBS/src/ingestion/news_scraper.py
+# hypothesis_version: 6.151.11
+
+[30.0, 180, 86400, '%Y-%m-%d', '1072.HK', '601012.SH', 'Bloomberg', 'Caixin', 'Dongfang Electric', 'LONGi Green Energy', 'Mozilla/5.0', 'NewsScraper', 'Reuters', 'Reuters fetch failed', 'Source failure: %s', 'User-Agent', 'brief', 'channel', 'ctime', 'data', 'dc', 'description', 'error', 'http_status', 'id', 'item', 'keyword', 'link', 'pubDate', 'q', 'rn', 'roll_data', 'share_url', 'source', 'term', 'ticker', 'timestamp', 'title', 'type', 'utf-8', '东方电气', '财联社', '财联社 fetch failed', '隆基绿能']

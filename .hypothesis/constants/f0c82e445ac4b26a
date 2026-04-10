@@ -1,0 +1,4 @@
+# file: /Users/laingockhanh/Documents/UBS/src/nlp/clustering_engine.py
+# hypothesis_version: 6.151.11
+
+[500, '/', 'ANTHROPIC_API_KEY', 'Competition', 'Earnings', 'Insufficient Data', 'Macro', 'OPENAI_API_KEY', 'Orders/Backlog', 'Policy', 'all-MiniLM-L6-v2', 'content', 'english', 'gpt-4o-mini', 'role', 'tfidf', 'user']

@@ -1,0 +1,4 @@
+# file: /Users/laingockhanh/Documents/UBS/src/models/article_store.py
+# hypothesis_version: 6.151.11
+
+[180, 'body_snippet', 'data/articles.db', 'headline', 'id', 'published_at', 'sentiment_score', 'source', 'theme', 'ticker', 'url']

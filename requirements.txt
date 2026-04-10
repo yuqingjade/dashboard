@@ -1,0 +1,14 @@
+httpx
+pandas
+pyarrow
+yfinance
+akshare
+plotly
+dash
+transformers
+hypothesis
+pytest
+apscheduler
+scipy
+scikit-learn
+sentence-transformers

@@ -1,0 +1,4 @@
+# file: /Users/laingockhanh/Documents/UBS/src/nlp/sentiment_scorer.py
+# hypothesis_version: 6.151.11
+
+[-1.0, 0.0, 1.0, 512, 'ProsusAI/finbert', 'W-SUN', 'article_id', 'close', 'date', 'error', 'label', 'lag', 'mean_sentiment', 'n', 'negative', 'positive', 'published_at', 'returns', 'score', 'sentiment', 'sentiment-analysis', 'ticker', 'week_start', 'weekly_return', 'weight']

@@ -1,0 +1,4 @@
+# file: /Users/laingockhanh/Documents/UBS/src/ingestion/macro_feed.py
+# hypothesis_version: 6.151.11
+
+['%', 'CNY_bn', 'M', 'Q', 'coerce', 'data/macro', 'date', 'electricity_growth', 'indicator', 'last_fetch_date', 'period', 'solar_asp', 'stale', 'uhv_investment', 'unit', 'value', 'yoy', '同比增长', '当月值', '当月同比增长', '时间', '月份', '统计时间']
