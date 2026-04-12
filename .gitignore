@@ -1,0 +1,20 @@
+# Environment variables — never commit these
+.env
+*.env
+
+# Data files
+data/prices/*.parquet
+data/macro/*.parquet
+data/articles.db
+ubs - data/dev.db
+ubs - data/raw_payloads/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.hypothesis/
+.pytest_cache/
+
+# IDE
+.DS_Store

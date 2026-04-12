@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "market-data-intelligence"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "hypothesis",
+    "pytest",
+    "sqlalchemy>=2.0",
+    "psycopg2-binary",
+    "httpx",
+    "apscheduler>=3.10",
+    "transformers",
+    "torch",
+    "fastapi",
+    "uvicorn",
+    "alembic",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "hypothesis",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "collector",
+    "normaliser",
+    "sentiment",
+    "store",
+    "scheduler",
+    "dq_monitor",
+]

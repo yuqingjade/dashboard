@@ -285,6 +285,7 @@ class ClusteringEngine:
             max_features=500,
             stop_words="english",
             ngram_range=(1, 2),
+            token_pattern=r"(?u)\b[a-zA-Z][a-zA-Z]+\b",  # letters only, min 2 chars
         )
         try:
             tfidf_matrix = vectorizer.fit_transform(corpus)

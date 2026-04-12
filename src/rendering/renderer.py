@@ -524,36 +524,38 @@ class Renderer:
         price_df: pd.DataFrame,
         macro_dfs: dict,
     ) -> go.Figure:
-        """Build the four-panel Module C figure.
+        """Build the five-panel Module C figure.
 
         Panel layout (rows):
           1 — Indexed_Price (primary y) + electricity growth (secondary y)
           2 — UHV investment bar chart
           3 — Solar ASP line chart
-          4 — Rolling volume + RSI(14)
-
-        Req 5.2–5.8
+          4 — 20-day rolling average volume
+          5 — RSI(14)
         """
         fig = make_subplots(
-            rows=4,
+            rows=5,
             cols=1,
             shared_xaxes=True,
-            vertical_spacing=0.06,
+            vertical_spacing=0.04,
+            row_heights=[0.30, 0.15, 0.15, 0.20, 0.20],
             subplot_titles=[
-                "Indexed Price & Electricity Growth YoY%",
+                "Indexed Price (base=100) & Electricity Growth YoY%",
                 "UHV Investment (CNY bn)",
                 "Solar Module ASP (USD/W)",
-                "Volume (20-day MA) & RSI(14)",
+                "Volume — 20-day Rolling Average",
+                "RSI(14)",
             ],
             specs=[
                 [{"secondary_y": True}],
                 [{"secondary_y": False}],
                 [{"secondary_y": False}],
                 [{"secondary_y": False}],
+                [{"secondary_y": False}],
             ],
         )
 
-        # ---- Panel 1: Indexed Price (primary y) ----
+        # ---- Panel 1: Indexed Price ----
         indexed_df = self._compute_indexed_price(price_df)
         for ticker in TICKERS:
             df = indexed_df[indexed_df["ticker"] == ticker].sort_values("date")
@@ -565,16 +567,11 @@ class Renderer:
                     y=df["indexed_price"],
                     mode="lines",
                     name=ticker,
-                    line={"color": TICKER_COLORS.get(ticker, "#636efa")},
-                    hovertemplate=(
-                        "Date: %{x}<br>"
-                        "Indexed Price: %{y:.2f}<br>"
-                        f"Series: {ticker}<extra></extra>"
-                    ),
+                    line={"color": TICKER_COLORS.get(ticker, "#636efa"), "width": 2},
+                    hovertemplate="Date: %{x}<br>Indexed Price: %{y:.2f}<br>"
+                                  f"Series: {ticker}<extra></extra>",
                 ),
-                row=1,
-                col=1,
-                secondary_y=False,
+                row=1, col=1, secondary_y=False,
             )
 
         # ---- Panel 1: Electricity growth (secondary y) ----
@@ -587,19 +584,14 @@ class Renderer:
                     y=elec_df["value"],
                     mode="lines+markers",
                     name="Electricity Growth YoY%",
-                    line={"color": "#2ca02c", "dash": "dot"},
-                    hovertemplate=(
-                        "Date: %{x}<br>"
-                        "Electricity Growth: %{y:.2f}%<br>"
-                        "Series: Electricity Growth YoY%<extra></extra>"
-                    ),
+                    line={"color": "#2ca02c", "dash": "dot", "width": 1.5},
+                    marker={"size": 4},
+                    hovertemplate="Date: %{x}<br>Elec Growth: %{y:.2f}%<extra></extra>",
                 ),
-                row=1,
-                col=1,
-                secondary_y=True,
+                row=1, col=1, secondary_y=True,
             )
 
-        # ---- Panel 2: UHV investment bar chart ----
+        # ---- Panel 2: UHV investment ----
         uhv_df = macro_dfs.get("uhv_investment", pd.DataFrame())
         if not uhv_df.empty:
             uhv_df = uhv_df.copy().sort_values("period")
@@ -609,17 +601,13 @@ class Renderer:
                     y=uhv_df["value"],
                     name="UHV Investment",
                     marker_color="#9467bd",
-                    hovertemplate=(
-                        "Date: %{x}<br>"
-                        "UHV Investment: %{y:.2f} CNY bn<br>"
-                        "Series: UHV Investment<extra></extra>"
-                    ),
+                    showlegend=True,
+                    hovertemplate="Date: %{x}<br>UHV: %{y:.1f} CNY bn<extra></extra>",
                 ),
-                row=2,
-                col=1,
+                row=2, col=1,
             )
 
-        # ---- Panel 3: Solar ASP line chart ----
+        # ---- Panel 3: Solar ASP ----
         asp_df = macro_dfs.get("solar_asp", pd.DataFrame())
         if not asp_df.empty:
             asp_df = asp_df.copy().sort_values("period")
@@ -629,18 +617,14 @@ class Renderer:
                     y=asp_df["value"],
                     mode="lines+markers",
                     name="Solar ASP",
-                    line={"color": "#d62728"},
-                    hovertemplate=(
-                        "Date: %{x}<br>"
-                        "Solar ASP: %{y:.4f} USD/W<br>"
-                        "Series: Solar ASP<extra></extra>"
-                    ),
+                    line={"color": "#d62728", "width": 2},
+                    marker={"size": 4},
+                    hovertemplate="Date: %{x}<br>ASP: %{y:.3f} USD/W<extra></extra>",
                 ),
-                row=3,
-                col=1,
+                row=3, col=1,
             )
 
-        # ---- Panel 4: Rolling volume + RSI(14) ----
+        # ---- Panels 4 & 5: Volume MA20 and RSI(14) ----
         if not price_df.empty:
             price_df_copy = price_df.copy()
             price_df_copy["date"] = pd.to_datetime(price_df_copy["date"])
@@ -653,7 +637,9 @@ class Renderer:
                 if df.empty:
                     continue
 
-                # 20-day rolling average volume
+                color = TICKER_COLORS.get(ticker, "#636efa")
+
+                # Panel 4: Volume MA20
                 df["vol_ma20"] = df["volume"].rolling(window=20, min_periods=1).mean()
                 fig.add_trace(
                     go.Scatter(
@@ -661,18 +647,13 @@ class Renderer:
                         y=df["vol_ma20"],
                         mode="lines",
                         name=f"Vol MA20 {ticker}",
-                        line={"color": TICKER_COLORS.get(ticker, "#636efa"), "dash": "dash"},
-                        hovertemplate=(
-                            "Date: %{x}<br>"
-                            "Vol MA20: %{y:,.0f}<br>"
-                            f"Series: Vol MA20 {ticker}<extra></extra>"
-                        ),
+                        line={"color": color, "width": 1.5},
+                        hovertemplate=f"Date: %{{x}}<br>Vol MA20: %{{y:,.0f}}<br>{ticker}<extra></extra>",
                     ),
-                    row=4,
-                    col=1,
+                    row=4, col=1,
                 )
 
-                # RSI(14)
+                # Panel 5: RSI(14)
                 df["rsi14"] = self._compute_rsi(df["close"], period=14)
                 fig.add_trace(
                     go.Scatter(
@@ -680,33 +661,48 @@ class Renderer:
                         y=df["rsi14"],
                         mode="lines",
                         name=f"RSI(14) {ticker}",
-                        line={"color": TICKER_COLORS.get(ticker, "#636efa"), "width": 1},
-                        hovertemplate=(
-                            "Date: %{x}<br>"
-                            "RSI(14): %{y:.2f}<br>"
-                            f"Series: RSI(14) {ticker}<extra></extra>"
-                        ),
-                        yaxis="y4",
+                        line={"color": color, "width": 1.5, "dash": "dot"},
+                        hovertemplate=f"Date: %{{x}}<br>RSI(14): %{{y:.1f}}<br>{ticker}<extra></extra>",
                     ),
-                    row=4,
-                    col=1,
+                    row=5, col=1,
                 )
+
+            # RSI overbought/oversold reference lines
+            fig.add_hline(y=70, line_dash="dash", line_color="red",
+                          line_width=1, row=5, col=1)
+            fig.add_hline(y=30, line_dash="dash", line_color="green",
+                          line_width=1, row=5, col=1)
 
         # ---- Layout ----
         fig.update_layout(
-            title_text="Module C — Price, Macro Overlay & Volume/Momentum",
-            height=1100,
+            title_text="Module C — Price, Macro Overlay & Momentum",
+            height=1300,
             hovermode="x unified",
-            legend={"orientation": "h", "y": -0.05},
+            legend={
+                "orientation": "h",
+                "y": -0.04,
+                "x": 0,
+                "font": {"size": 11},
+            },
+            margin={"t": 60, "b": 80, "l": 60, "r": 60},
+            plot_bgcolor="#fafafa",
         )
 
-        # Secondary y-axis label for electricity growth
-        fig.update_yaxes(title_text="Indexed Price (base=100)", row=1, col=1, secondary_y=False)
-        fig.update_yaxes(title_text="Electricity Growth YoY%", row=1, col=1, secondary_y=True)
-        fig.update_yaxes(title_text="CNY bn", row=2, col=1)
-        fig.update_yaxes(title_text="USD/W", row=3, col=1)
-        fig.update_yaxes(title_text="Volume / RSI", row=4, col=1)
-        fig.update_xaxes(title_text="Date", row=4, col=1)
+        # Y-axis labels
+        fig.update_yaxes(title_text="Indexed Price", row=1, col=1, secondary_y=False,
+                         title_font={"size": 11})
+        fig.update_yaxes(title_text="Elec Growth %", row=1, col=1, secondary_y=True,
+                         title_font={"size": 11}, showgrid=False)
+        fig.update_yaxes(title_text="CNY bn", row=2, col=1, title_font={"size": 11})
+        fig.update_yaxes(title_text="USD/W", row=3, col=1, title_font={"size": 11})
+        fig.update_yaxes(title_text="Volume", row=4, col=1, title_font={"size": 11})
+        fig.update_yaxes(title_text="RSI", row=5, col=1, range=[0, 100],
+                         title_font={"size": 11})
+        fig.update_xaxes(title_text="Date", row=5, col=1, title_font={"size": 11})
+
+        # Clean up x-axes for non-bottom panels
+        for row in range(1, 5):
+            fig.update_xaxes(showticklabels=False, row=row, col=1)
 
         return fig
 
